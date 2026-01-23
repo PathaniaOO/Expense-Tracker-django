@@ -9,10 +9,11 @@ from expenses.models import Category, Account, Income, Expense, Transfer
 
 class Command(BaseCommand):
     help = "Seed demo data (safe + idempotent)."
-
+    
     def handle(self, *args, **kwargs):
         # ✅ Safety switch
         if os.getenv("ALLOW_SEED", "false").lower() != "true":
+            self.stdout.write(f"ALLOW_SEED raw = {os.getenv('ALLOW_SEED')}")
             self.stdout.write(self.style.WARNING(
                 "❌ Seeding disabled. Set ALLOW_SEED=true to run."
             ))
