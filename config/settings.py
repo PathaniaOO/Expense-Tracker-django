@@ -155,6 +155,7 @@ REST_FRAMEWORK={
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "https://expense-tracker-django-frontend.vercel.app",
+    "https://expense-tracker-django-frontend-pych3xag0.vercel.app",
 ]
 
 
