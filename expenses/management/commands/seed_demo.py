@@ -11,13 +11,17 @@ class Command(BaseCommand):
     help = "Seed demo data (safe + idempotent)."
     
     def handle(self, *args, **kwargs):
-        # ✅ Safety switch
-        if os.getenv("ALLOW_SEED", "false").lower() != "true":
-            self.stdout.write(f"ALLOW_SEED raw = {os.getenv('ALLOW_SEED')}")
+        raw = os.getenv("ALLOW_SEED", "false")
+        val = (raw or "").strip().lower()
+
+        # ✅ Safety switch (whitespace safe)
+        if val != "true":
+            self.stdout.write(f"ALLOW_SEED raw repr = {repr(raw)}")
             self.stdout.write(self.style.WARNING(
                 "❌ Seeding disabled. Set ALLOW_SEED=true to run."
             ))
-            return
+        return
+
 
         User = get_user_model()
 
